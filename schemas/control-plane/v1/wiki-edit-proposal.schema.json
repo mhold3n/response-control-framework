@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://birtha.local/schemas/control-plane/v1/wiki-edit-proposal.schema.json",
+  "title": "wiki_edit_proposal — unapproved wiki delta awaiting editorial review",
+  "description": "For agents: candidate wiki edit produced during orchestration. These records are unapproved by default and must be explicitly approved before promotion into canonical wiki sources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "wiki_edit_proposal_id",
+    "schema_version",
+    "target_ref",
+    "target_path",
+    "edit_kind",
+    "status",
+    "title",
+    "summary",
+    "proposed_content",
+    "rationale",
+    "provenance_refs",
+    "confidence",
+    "unapproved_source",
+    "caution",
+    "created_by",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "wiki_edit_proposal_id": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/uuidString"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "target_ref": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/artifactRef"
+    },
+    "target_path": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "edit_kind": {
+      "type": "string",
+      "enum": ["add", "update", "split", "deprecate", "contradiction_note"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PROPOSED", "APPROVED", "REJECTED", "PROMOTED"]
+    },
+    "title": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "summary": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "proposed_content": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "proposed_patch": {
+      "type": ["string", "null"]
+    },
+    "rationale": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "provenance_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "unapproved_source": {
+      "type": "boolean",
+      "const": true
+    },
+    "caution": {
+      "type": "string",
+      "const": "unapproved source, proceed with caution"
+    },
+    "created_by": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/nonEmptyString"
+    },
+    "approved_by": {
+      "type": ["string", "null"]
+    },
+    "approval_notes": {
+      "type": ["string", "null"]
+    },
+    "created_at": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/iso8601Utc"
+    },
+    "updated_at": {
+      "$ref": "https://birtha.local/schemas/control-plane/v1/common.schema.json#/$defs/iso8601Utc"
+    },
+    "approved_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "promoted_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "promotion_ref": {
+      "type": ["string", "null"]
+    }
+  }
+}

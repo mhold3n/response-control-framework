@@ -1,0 +1,27 @@
+{
+  "wiki_edit_proposal_id": "2feebf0f-1c6a-4b2d-9786-0a4fe773b866",
+  "schema_version": "1.0.0",
+  "target_ref": "artifact://module-card/fem_solver_stack",
+  "target_path": "knowledge/wiki/orchestration/modules/fem_solver_stack.md",
+  "edit_kind": "update",
+  "status": "PROPOSED",
+  "title": "Clarify mesh quality guidance",
+  "summary": "Adds a note that coarse meshes can hide stress concentrations.",
+  "proposed_content": "Add a verification note about mesh convergence near stress risers.",
+  "proposed_patch": null,
+  "rationale": "Recent run artifacts showed repeated verification failures from coarse meshing.",
+  "provenance_refs": [
+    "artifact://verification_report/61f4d3a6-8f90-4dc2-9b8d-1d53e86af2e9"
+  ],
+  "confidence": 0.81,
+  "unapproved_source": true,
+  "caution": "unapproved source, proceed with caution",
+  "created_by": "control_plane.engineering_intake",
+  "approved_by": null,
+  "approval_notes": null,
+  "created_at": "2026-04-15T01:00:00Z",
+  "updated_at": "2026-04-15T01:00:00Z",
+  "approved_at": null,
+  "promoted_at": null,
+  "promotion_ref": null
+}
